@@ -1,0 +1,10 @@
+# C++ファイル用
+add_compile_options("$<$<COMPILE_LANGUAGE:CXX>:/Zc:preprocessor>")
+add_compile_options("$<$<COMPILE_LANGUAGE:CXX>:/utf-8>")
+
+# CUDAファイル用（一つずつ個別に-Xcompilerを付ける）
+add_compile_options("$<$<COMPILE_LANGUAGE:CUDA>:-Xcompiler=/Zc:preprocessor>")
+add_compile_options("$<$<COMPILE_LANGUAGE:CUDA>:-Xcompiler=/utf-8>")
+
+# 警告抑制
+add_definitions(-DCCCL_IGNORE_MSVC_TRADITIONAL_PREPROCESSOR_WARNING)
